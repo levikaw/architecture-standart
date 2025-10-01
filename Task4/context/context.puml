@@ -1,0 +1,12 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+System(bank, "Bank", "Financial management system")
+System(callCenter, "Partner Call Center")
+Person(user, "User")
+
+
+Rel(user, bank, "Calls")
+Rel(user, callCenter, "Calls")
+Rel(callCenter, bank, "Request rates")
+@enduml
