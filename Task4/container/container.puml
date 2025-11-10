@@ -1,0 +1,36 @@
+@startuml
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!include C4P/C4_Context.puml
+!include C4P/C4_Container.puml
+!include C4P/C4_Component.puml
+
+System_Boundary(bank, "Financial management system") {
+    Container(abs, "ABS", "Go", "Automated banking system for staff")
+    Container(api, "API", "Go", "Processing requests from a web application and interacting with a database and ABS")
+    ContainerDb(db, "Database", "PostgreSQL", "Storing data about users, operations, and the state of account")
+    ContainerDb(absDb, "Database", "PostgreSQL", "Storing data about users, operations, and the state of account")
+    Container(webApp, "Web-Application", "UI", "User interface for manage finances")
+    Container(internalCallCenter, "Call Center")
+    Person(staff, "Staff")
+    Container(files, "Send Rate File Service", "GO", "Send files with current rates daily")
+
+}
+
+
+Container(callCenter, "Partner Call Center")
+Person(user, "User")
+
+
+Rel(user, callCenter, "Calls")
+Rel(user, internalCallCenter, "Calls")
+Rel(internalCallCenter, abs, "Request data")
+Rel(files, abs, "Request data")
+Rel(files, callCenter, "Sends rates")
+
+BiRel(webApp, user, "Manages your finances")
+BiRel(webApp, api, "API Requests", "REST")
+BiRel(api, db, "Read/Write data")
+Rel(api, abs, "Request data")
+BiRel(abs, absDb, "Read/Write data")
+BiRel(abs, staff, "Manages orders, updates info")
+@enduml
